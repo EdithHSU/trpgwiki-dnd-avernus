@@ -17,11 +17,13 @@
  *   之後若修改了本檔，要用「部署 → 管理部署作業 → 編輯（鉛筆）→ 版本：新版本」更新，網址不變。
  *
  * 試算表會自動建立「答案」工作表；可以直接在試算表裡看、改或刪答案，也可以「檔案 → 下載」。
+ * updated 欄是台灣時間（Asia/Taipei）。2026-11-03 以前的版本寫的是 UTC，換算方法見 convertOldTimesToTaipei。
  */
 
 const SHEET_NAME = '答案';
 const HEADERS = ['name_key', 'name', 'id', 'answer', 'who', 'note', 'status', 'updated'];
 const MAX = { name: 30, answer: 200, who: 10, note: 1000, items: 300 };
+const TIME_ZONE = 'Asia/Taipei';
 
 function doGet() {
   return ContentService.createTextOutput('墜入阿弗納斯 Wiki 待確認名詞：請從表單頁面填寫。');
@@ -49,6 +51,37 @@ function doPost(e) {
 }
 
 // 名字相同就算同一人：統一全半形、空白與大小寫（表單頁用一樣的規則）
+// updated 欄一律寫台灣時間（例如 2026-11-03 21:05:09），不用 UTC
+function taipeiTime_(d) { return Utilities.formatDate(d, TIME_ZONE, 'yyyy-MM-dd HH:mm:ss'); }
+
+/**
+ * 一次性工具：把舊版寫進去的 UTC 時間（2026-11-03T13:05:09.123Z）換成台灣時間。
+ * 在 Apps Script 編輯器上方的函式選單選 convertOldTimesToTaipei，按「執行」即可；
+ * 已經是台灣時間格式的列會跳過，重複執行也沒關係。
+ */
+function convertOldTimesToTaipei() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = sheet_();
+    const col = HEADERS.indexOf('updated') + 1;
+    const last = sheet.getLastRow();
+    if (last < 2) return;
+    const range = sheet.getRange(2, col, last - 1, 1);
+    let changed = 0;
+    const values = range.getDisplayValues().map(function (r) {
+      const v = r[0];
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(v)) return [v];
+      changed++;
+      return [taipeiTime_(new Date(v))];
+    });
+    range.setNumberFormat('@').setValues(values);
+    Logger.log('已換算 ' + changed + ' 列');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function cleanName_(s) { return String(s == null ? '' : s).normalize('NFKC').trim().replace(/\s+/g, ' ').slice(0, MAX.name); }
 function nameKey_(s) { return cleanName_(s).toLowerCase(); }
 function clean_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').trim().slice(0, max); }
@@ -77,7 +110,7 @@ function save_(sheet, req) {
   const rowOf = {};   // name_key|id → 試算表列號
   for (let r = 1; r < data.length; r++) rowOf[data[r][0] + '|' + data[r][2]] = r + 1;
 
-  const now = new Date().toISOString();
+  const now = taipeiTime_(new Date());
   const toDelete = [];
   items.forEach(function (it) {
     const id = String(it && it.id || '');
