@@ -29,6 +29,7 @@ theme:
     - search.highlight
     - search.suggest
     - content.tooltips
+    - content.footnote.tooltips   # 註腳滑過就能看內容
 
 plugins:
   - search:
@@ -47,6 +48,7 @@ extra_css:
 markdown_extensions:
   - admonition
   - attr_list
+  - footnotes
   - md_in_html
   - pymdownx.details
   # 關係圖用 mermaid（Material 會自動載入並套用深淺色主題）
