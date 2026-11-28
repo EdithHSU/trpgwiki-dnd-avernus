@@ -12,7 +12,7 @@ hide:
 這裡整理了我們 D&D「墜入阿弗納斯（Descent into Avernus）」戰役每一集的劇情，以及登場的角色、地點與物品。
 
 !!! note "整理中"
-    目前收錄 2025-04-05 起的集數，最新到「露露的回憶：艾德爾格蘭」；之後的集數陸續整理中。
+    目前收錄 2025-04-05 起的集數，最新到「耶爾的告別」；之後的集數陸續整理中。
 
 ## 從哪裡開始看
 
@@ -31,11 +31,11 @@ hide:
       <div class="notion-card__desc">04/05 惡魔不飛</div>
     </div>
   </a>
-  <a class="notion-card" href="episodes/rec-0051/">
+  <a class="notion-card" href="episodes/rec-0054/">
     <div class="notion-card__cover notion-card__cover--brown"><span>✨</span></div>
     <div class="notion-card__body">
       <div class="notion-card__title">最新一集</div>
-      <div class="notion-card__desc">露露的回憶：艾德爾格蘭</div>
+      <div class="notion-card__desc">耶爾的告別</div>
     </div>
   </a>
   <a class="notion-card" href="glossary/">
