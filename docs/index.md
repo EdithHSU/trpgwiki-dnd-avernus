@@ -12,14 +12,14 @@ hide:
 這裡整理了我們 D&D「墜入阿弗納斯（Descent into Avernus）」戰役每一集的劇情，以及登場的角色、地點與物品。
 
 !!! note "整理中"
-    目前收錄 2025-04-05 起的集數，最新到「耶爾的告別」；之後的集數陸續整理中。
+    目前收錄 2025-04-05 起的集數，最新到「兩個人的秘密」；之後的集數陸續整理中。
 
-!!! note "團隊資源（截至[耶爾的告別](episodes/rec-0054.md)）"
+!!! note "團隊資源（截至[兩個人的秘密](episodes/rec-0055.md)）"
 
     | 資源 | 數量 |
     | --- | --- |
-    | 金幣 | 1525 GP |
-    | [靈魂幣](items/靈魂幣.md) | 20 枚[^soulcoin] |
+    | 金幣 | 0 GP |
+    | [靈魂幣](items/靈魂幣.md) | 9 枚[^soulcoin] |
     | 惡魔穢液 | 約 30 份[^ichor] |
 
 [^soulcoin]: 1 枚靈魂幣約可換 100 GP。
@@ -42,11 +42,11 @@ hide:
       <div class="notion-card__desc">04/05 惡魔不飛</div>
     </div>
   </a>
-  <a class="notion-card" href="episodes/rec-0054/">
+  <a class="notion-card" href="episodes/rec-0055/">
     <div class="notion-card__cover notion-card__cover--brown"><span>✨</span></div>
     <div class="notion-card__body">
       <div class="notion-card__title">最新一集</div>
-      <div class="notion-card__desc">耶爾的告別</div>
+      <div class="notion-card__desc">兩個人的秘密</div>
     </div>
   </a>
   <a class="notion-card" href="glossary/">
