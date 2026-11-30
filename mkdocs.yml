@@ -45,6 +45,10 @@ extra:
 extra_css:
   - stylesheets/extra.css
 
+# 小說版彈出視窗（點 #story-xxx 的連結開啟）
+extra_javascript:
+  - javascripts/story.js
+
 markdown_extensions:
   - admonition
   - attr_list

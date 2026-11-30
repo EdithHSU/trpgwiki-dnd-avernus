@@ -1060,3 +1060,76 @@ body {
     flex-basis: 110px;
   }
 }
+
+/* ---------- 小說版彈出視窗（docs/javascripts/story.js）---------- */
+/* 觸發的連結：場景小標題寫成 ### [標題](#story-xxx)，標題後面加一個書本圖示提示可以點 */
+.md-typeset a[href^="#story-"] {
+  color: inherit;
+  text-decoration: underline dotted var(--n-underline);
+  text-underline-offset: 4px;
+}
+.md-typeset a[href^="#story-"]::after {
+  content: " 📖";
+  font-size: 0.8em;
+}
+.md-typeset a[href^="#story-"]:hover {
+  text-decoration-color: var(--n-text);
+}
+.story-dialog {
+  width: min(42rem, calc(100vw - 32px));
+  max-height: min(85vh, 60rem);
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--n-bg);
+  color: var(--n-text);
+  box-shadow: var(--n-shadow);
+  overflow: hidden;
+}
+.story-dialog::backdrop {
+  background: rgba(15, 15, 15, 0.55);
+}
+.story-dialog__body {
+  max-height: min(85vh, 60rem);
+  overflow-y: auto;
+  padding: 40px 48px 48px;
+  font-size: 1.0625rem;
+  line-height: 1.95;
+}
+.story-dialog__body p {
+  margin: 0 0 0.9em;
+  text-indent: 2em;
+}
+.story-dialog__body p.story-title {
+  margin: 0 0 1.6em;
+  text-indent: 0;
+  text-align: center;
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.story-dialog__body p.story-break {
+  margin: 1.6em 0;
+  text-indent: 0;
+  text-align: center;
+  color: var(--n-text-3);
+}
+.story-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 22px;
+  line-height: 32px;
+  color: var(--n-text-2);
+  cursor: pointer;
+}
+.story-dialog__close:hover {
+  background: var(--n-hover);
+}
+@media screen and (max-width: 44.984375em) {
+  .story-dialog__body {
+    padding: 36px 20px 32px;
+  }
+}
