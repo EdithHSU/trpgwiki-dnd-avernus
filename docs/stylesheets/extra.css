@@ -656,60 +656,6 @@ body {
 .notion-tag--good { background: var(--n-green-bg); }
 .notion-tag--evil { background: var(--n-red-bg); }
 
-/* ---------- 提示框 → Notion Callout ---------- */
-.md-typeset .admonition,
-.md-typeset details {
-  position: relative;
-  font-size: var(--fs-body);
-  border: none;
-  border-radius: 4px;
-  background: var(--n-callout);
-  box-shadow: none;
-  padding: 16px 16px 16px 52px;
-  margin: 16px 0;
-  color: var(--n-text);
-}
-.md-typeset .admonition::before,
-.md-typeset details::before {
-  position: absolute;
-  left: 16px;
-  top: 15px;
-  font-size: 22px;
-  line-height: 1.2;
-  content: "💡";
-}
-.md-typeset .admonition.abstract::before { content: "📌"; }
-.md-typeset .admonition.note::before { content: "📝"; }
-.md-typeset .admonition.warning::before { content: "⚠️"; }
-.md-typeset .admonition.question::before { content: "❓"; }
-.md-typeset .admonition.quote::before { content: "💬"; }
-.md-typeset .admonition.abstract { background: var(--n-callout); }
-.md-typeset .admonition.warning { background: var(--n-orange-bg); }
-
-.md-typeset .admonition-title,
-.md-typeset summary {
-  /* Material 依類型給標題上色，選擇器權重較高，這裡只能用 !important 蓋掉 */
-  background: none !important;
-  border: none !important;
-  padding: 0 !important;
-  margin: 0 0 4px;
-  font-weight: 600;
-  font-size: var(--fs-body);
-  color: var(--n-text);
-}
-.md-typeset .admonition-title::before,
-.md-typeset summary::before {
-  display: none;
-}
-.md-typeset .admonition > :last-child:last-child,
-.md-typeset details > :last-child:last-child {
-  margin-bottom: 0;
-}
-.md-typeset .admonition > p:first-of-type,
-.md-typeset .admonition-title + p {
-  margin-top: 0;
-}
-
 /* ---------- 表格 → Notion 表格 ---------- */
 .md-typeset__scrollwrap {
   margin: 12px 0;
@@ -1059,6 +1005,51 @@ body {
   .notion-prop__key {
     flex-basis: 110px;
   }
+}
+
+/* ---------- 提示框（tooltips）---------- */
+/* Material 的提示框用 rem 定字級，預設以 html 125% 為基準；本站 html 是 100%，
+   所以原本的 .5rem／.64rem 只剩 8px／10px。這裡改成固定大小，外觀仿 Notion。 */
+:root {
+  --md-tooltip-width: 22rem;
+}
+/* 短提示：按鈕、連結 title（深色小標籤） */
+.md-tooltip--inline .md-tooltip__inner,
+[role="tooltip"] > .md-tooltip2__inner {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: rgba(15, 15, 15, 0.92);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: rgba(15, 15, 15, 0.1) 0 3px 6px, rgba(15, 15, 15, 0.2) 0 9px 24px;
+}
+/* 深色模式：深色標籤改成較亮的灰，才不會和背景混在一起 */
+[data-md-color-scheme="slate"] .md-tooltip--inline .md-tooltip__inner,
+[data-md-color-scheme="slate"] [role="tooltip"] > .md-tooltip2__inner {
+  background-color: #3f3f3f;
+}
+/* 內容提示：註腳、縮寫說明（白底卡片） */
+.md-tooltip,
+[role="dialog"] > .md-tooltip2__inner {
+  border-radius: 8px;
+  box-shadow: var(--n-shadow);
+}
+.md-tooltip__inner,
+[role="dialog"] > .md-tooltip2__inner {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.md-tooltip__inner {
+  padding: 12px 16px;
+}
+[role="dialog"] > .md-tooltip2__inner {
+  padding: 0 16px;
+}
+[role="dialog"] > .md-tooltip2__inner::before,
+[role="dialog"] > .md-tooltip2__inner::after {
+  height: 12px;
 }
 
 /* ---------- 小說版（docs/stories/ 與 docs/javascripts/story.js）---------- */
