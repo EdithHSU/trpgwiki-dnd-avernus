@@ -36,6 +36,7 @@ TYPE_TABS = (
     ("npcs/", "NPC"),
     ("places/", "地點"),
     ("items/", "物品"),
+    ("stories/", "弦外之音"),
 )
 OTHERS_TAB = "其他頁面"
 

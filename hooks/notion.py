@@ -27,6 +27,7 @@ DEFAULT_EMOJI = {
     "npcs/": "👤",
     "places/": "🏰",
     "items/": "💎",
+    "stories/": "📖",
 }
 TYPE_LABEL = {
     "episodes/": "集數",
@@ -34,6 +35,7 @@ TYPE_LABEL = {
     "npcs/": "NPC",
     "places/": "地點",
     "items/": "物品",
+    "stories/": "弦外之音",
 }
 CHAPTERS = "一二三四五六七八九十"
 

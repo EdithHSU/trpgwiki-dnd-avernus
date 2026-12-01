@@ -1061,19 +1061,50 @@ body {
   }
 }
 
-/* ---------- 小說版彈出視窗（docs/javascripts/story.js）---------- */
-/* 觸發的連結：場景小標題寫成 ### [標題](#story-xxx)，標題後面加一個書本圖示提示可以點 */
-.md-typeset a[href^="#story-"] {
+/* ---------- 小說版（docs/stories/ 與 docs/javascripts/story.js）---------- */
+/* 集數頁的場景小標題連到小說頁：加虛線底線與書本圖示，點下去跳出閱讀視窗 */
+.md-typeset :is(h2, h3, h4) a[href*="stories/"] {
   color: inherit;
   text-decoration: underline dotted var(--n-underline);
   text-underline-offset: 4px;
 }
-.md-typeset a[href^="#story-"]::after {
+.md-typeset :is(h2, h3, h4) a[href*="stories/"]::after {
   content: " 📖";
   font-size: 0.8em;
 }
-.md-typeset a[href^="#story-"]:hover {
+.md-typeset :is(h2, h3, h4) a[href*="stories/"]:hover {
   text-decoration-color: var(--n-text);
+}
+/* 小說內文：小說頁本身與彈出視窗共用 */
+.md-typeset .story-body,
+.story-dialog__body {
+  font-size: 1.0625rem;
+  line-height: 1.95;
+}
+.md-typeset .story-body p,
+.story-dialog__body p {
+  margin: 0 0 0.9em;
+  text-indent: 2em;
+}
+.md-typeset .story-body p.story-break,
+.story-dialog__body p.story-break {
+  margin: 1.6em 0;
+  text-indent: 0;
+  text-align: center;
+  color: var(--n-text-3);
+}
+.story-dialog__body p.story-title {
+  margin: 0 0 1.6em;
+  text-indent: 0;
+  text-align: center;
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.story-dialog__body p.story-dialog__more {
+  margin-top: 2em;
+  text-indent: 0;
+  text-align: right;
+  font-size: 0.85em;
 }
 .story-dialog {
   width: min(42rem, calc(100vw - 32px));
@@ -1093,25 +1124,6 @@ body {
   max-height: min(85vh, 60rem);
   overflow-y: auto;
   padding: 40px 48px 48px;
-  font-size: 1.0625rem;
-  line-height: 1.95;
-}
-.story-dialog__body p {
-  margin: 0 0 0.9em;
-  text-indent: 2em;
-}
-.story-dialog__body p.story-title {
-  margin: 0 0 1.6em;
-  text-indent: 0;
-  text-align: center;
-  font-size: 1.35em;
-  font-weight: 600;
-}
-.story-dialog__body p.story-break {
-  margin: 1.6em 0;
-  text-indent: 0;
-  text-align: center;
-  color: var(--n-text-3);
 }
 .story-dialog__close {
   position: absolute;
