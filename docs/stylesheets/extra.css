@@ -656,6 +656,60 @@ body {
 .notion-tag--good { background: var(--n-green-bg); }
 .notion-tag--evil { background: var(--n-red-bg); }
 
+/* ---------- 提示框 → Notion Callout ---------- */
+.md-typeset .admonition,
+.md-typeset details {
+  position: relative;
+  font-size: var(--fs-body);
+  border: none;
+  border-radius: 4px;
+  background: var(--n-callout);
+  box-shadow: none;
+  padding: 16px 16px 16px 52px;
+  margin: 16px 0;
+  color: var(--n-text);
+}
+.md-typeset .admonition::before,
+.md-typeset details::before {
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  font-size: 22px;
+  line-height: 1.2;
+  content: "💡";
+}
+.md-typeset .admonition.abstract::before { content: "📌"; }
+.md-typeset .admonition.note::before { content: "📝"; }
+.md-typeset .admonition.warning::before { content: "⚠️"; }
+.md-typeset .admonition.question::before { content: "❓"; }
+.md-typeset .admonition.quote::before { content: "💬"; }
+.md-typeset .admonition.abstract { background: var(--n-callout); }
+.md-typeset .admonition.warning { background: var(--n-orange-bg); }
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  /* Material 依類型給標題上色，選擇器權重較高，這裡只能用 !important 蓋掉 */
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  color: var(--n-text);
+}
+.md-typeset .admonition-title::before,
+.md-typeset summary::before {
+  display: none;
+}
+.md-typeset .admonition > :last-child:last-child,
+.md-typeset details > :last-child:last-child {
+  margin-bottom: 0;
+}
+.md-typeset .admonition > p:first-of-type,
+.md-typeset .admonition-title + p {
+  margin-top: 0;
+}
+
 /* ---------- 表格 → Notion 表格 ---------- */
 .md-typeset__scrollwrap {
   margin: 12px 0;
@@ -1007,7 +1061,7 @@ body {
   }
 }
 
-/* ---------- 提示框（tooltips）---------- */
+/* ---------- 懸浮提示（tooltips）---------- */
 /* Material 的提示框用 rem 定字級，預設以 html 125% 為基準；本站 html 是 100%，
    所以原本的 .5rem／.64rem 只剩 8px／10px。這裡改成固定大小，外觀仿 Notion。 */
 :root {
