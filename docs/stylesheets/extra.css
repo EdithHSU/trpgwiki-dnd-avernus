@@ -897,6 +897,57 @@ body {
   font-size: var(--fs-meta);
 }
 
+/* 「另有 N 處提及」：點開顯示其餘的句子，蓋掉主題把 details 畫成提示框的樣式 */
+.md-typeset .backlinks-more details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: inherit;
+}
+.md-typeset .backlinks-more details::before {
+  display: none;
+}
+.md-typeset .backlinks-more summary {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--n-text-3);
+  cursor: pointer;
+}
+.md-typeset .backlinks-more summary::before {
+  content: "▸ ";
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.md-typeset .backlinks-more details[open] > summary::before {
+  content: "▾ ";
+}
+.md-typeset .backlinks-more summary::after {
+  display: none;
+}
+.md-typeset .backlinks-more summary:hover {
+  color: var(--n-text);
+}
+.md-typeset .backlinks-more ul.backlinks-quotes-rest {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.md-typeset ul.backlinks-quotes-rest li {
+  padding-left: 0;
+}
+
 /* 玩家角色頁的「出場與提及」依章節分頁（hooks/backlinks.py 產生 Material 的分頁結構） */
 .md-typeset .backlinks-tabs {
   margin: 0;
